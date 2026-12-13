@@ -16,15 +16,16 @@
  * y llamalo en la función seed().
  */
 
-const admin          = require('firebase-admin');
-const { randomUUID: uuidv4 } = require('node:crypto');
-const serviceAccount = require('./serviceAccountKey.json');
+const { initializeApp, cert } = require('firebase-admin/app');
+const { getFirestore }        = require('firebase-admin/firestore');
+const { randomUUID: uuidv4 }  = require('node:crypto');
+const serviceAccount          = require('./serviceAccountKey.json');
 
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount)
+initializeApp({
+  credential: cert(serviceAccount)
 });
 
-const db = admin.firestore();
+const db = getFirestore();
 
 // ══════════════════════════════════════════════════════════════
 // CARRERA: LICENCIATURA EN CURADURÍA EN ARTES
