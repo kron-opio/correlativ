@@ -6,6 +6,9 @@
     "seed": "node admin-seed.js"
   },
   "dependencies": {
-    "firebase-admin": "^13.10.0"
+    "firebase-admin": "^14.6.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
